@@ -1,5 +1,13 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
     <path android:fillColor="#F9E4EB" android:pathData="M0,0h108v108h-108z" />
-    <path android:fillColor="#B34D70" android:pathData="M37,58C41,48 47,45 54,45C61,45 67,48 71,58C75,65 79,69 76,76C73,84 62,79 54,79C46,79 35,84 32,76C29,69 33,65 37,58Z" />
-    <path android:fillColor="#D98BA7" android:pathData="M23,45a7,10 0,1 0,14 0a7,10 0,1 0,-14 0M38,31a7,11 0,1 0,14 0a7,11 0,1 0,-14 0M56,31a7,11 0,1 0,14 0a7,11 0,1 0,-14 0M71,45a7,10 0,1 0,14 0a7,10 0,1 0,-14 0" />
+    <!-- Cat silhouette: triangular ears and a round, soft face. -->
+    <path android:fillColor="#D98BA7" android:pathData="M25,45L23,20Q23,17 27,20L43,32Q54,28 65,32L81,20Q85,17 85,21L83,45C95,67 79,84 54,84C29,84 13,67 25,45Z" />
+    <path android:fillColor="#B34D70" android:pathData="M29,27L31,42L40,35ZM79,27L68,35L77,42Z" />
+    <!-- Happy eyes, heart nose, smile, and whiskers. -->
+    <path android:fillColor="#00000000" android:strokeColor="#47343E" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M35,51Q39,46 43,51M65,51Q69,46 73,51M54,59L54,63M46,63Q50,69 54,63Q58,69 62,63M30,58L18,55M30,64L18,66M78,58L90,55" />
+    <path android:fillColor="#B34D70" android:pathData="M50,56Q50,53 54,55Q58,53 58,56L54,60Z" />
+    <path android:fillColor="#EDB0BC" android:pathData="M32,59a5,3 0,1 0,10 0a5,3 0,1 0,-10 0M66,59a5,3 0,1 0,10 0a5,3 0,1 0,-10 0" />
+    <!-- A cream F on a rose monogram badge, drawn as a path for crisp scaling. -->
+    <path android:fillColor="#B34D70" android:pathData="M72,77a13,13 0,1 0,26 0a13,13 0,1 0,-26 0" />
+    <path android:fillColor="#FFF9F5" android:pathData="M79,68H92V72H83V76H90V80H83V87H79Z" />
 </vector>

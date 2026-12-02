@@ -84,7 +84,11 @@ public class MainActivity extends Activity {
         shell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         content = vertical(); content.setPadding(dp(24), dp(22), dp(24), dp(24)); scroll.addView(content);
         LinearLayout header = new LinearLayout(this); header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView brand = text("🐾  paws", 27, rose, true); header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        ImageView logo = new ImageView(this); logo.setImageResource(R.drawable.ic_petal);
+        logo.setContentDescription("Floflo's cat with an F");
+        LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(dp(42), dp(42)); logoSize.setMarginEnd(dp(8));
+        header.addView(logo, logoSize);
+        TextView brand = text("paws", 27, rose, true); header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         TextView settings = text("Prizes  ♡", 14, rose, true); settings.setPadding(dp(12), dp(12), dp(12), dp(12));
         settings.setContentDescription("Customize reward prizes"); settings.setOnClickListener(v -> editPrizes()); settings.setFocusable(true);
         header.addView(settings); content.addView(header); gap(24);
@@ -108,8 +112,8 @@ public class MainActivity extends Activity {
     private void today() {
         LocalDate now = LocalDate.now(); int week = Progress.weekCount(now, dates);
         label(now.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())).toUpperCase(Locale.getDefault()), 12, muted, true); gap(6);
-        label("Little paws. Lovely things.", 28, ink, true); gap(8);
-        label("A little moment to take care of you.", 15, muted, false); gap(24);
+        label("Little paws for Floflo.", 28, ink, true); gap(8);
+        label("A little moment just for you, Floflo. ♡", 15, muted, false); gap(24);
         LinearLayout weekly = card(Color.WHITE);
         weekly.addView(text("THIS WEEK                         " + week + " / 7", 12, rose, true)); bar(weekly, week, 7);
         LinearLayout days = new LinearLayout(this);
@@ -127,15 +131,15 @@ public class MainActivity extends Activity {
         boolean done = dates.contains(now.toString()), open = Progress.canCheckIn(LocalDateTime.now(), dates);
         LinearLayout hero = card(pink); hero.setGravity(Gravity.CENTER_HORIZONTAL);
         CatView cat = new CatView(); hero.addView(cat, new LinearLayout.LayoutParams(-1, dp(155)));
-        TextView title = text(done ? "Purr-fect, you did it!" : open ? "Your little moment is here" : "A little paw awaits", 23, ink, true); title.setGravity(Gravity.CENTER); hero.addView(title);
-        TextView description = text(done ? "One small act of love for yourself. ♡" : open ? "Taken your pill? Save today's paw." : "Your evening check-in opens at 7 pm.", 14, muted, false);
+        TextView title = text(done ? "Purr-fect, Floflo!" : open ? "It’s your moment, Floflo" : "A paw awaits, Floflo", 23, ink, true); title.setGravity(Gravity.CENTER); hero.addView(title);
+        TextView description = text(done ? "Proud of you, Floflo. One little paw at a time. ♡" : open ? "Taken your pill, Floflo? Save today's paw." : "Your evening check-in opens at 7 pm.", 14, muted, false);
         description.setGravity(Gravity.CENTER); description.setPadding(0, dp(8), 0, dp(12)); hero.addView(description);
         clockText = text("", 30, rose, true); clockText.setGravity(Gravity.CENTER); clockText.setTypeface(Typeface.MONOSPACE, Typeface.BOLD); hero.addView(clockText);
         action = button(done ? "✓  Today's paw is saved" : open ? "I've taken my pill  ♡" : "See you at 7 pm  ♡", this::checkIn);
         action.setEnabled(open); action.setAlpha(open ? 1f : .55f);
         LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(-1, -2); b.topMargin = dp(16); hero.addView(action, b);
         gap(18); nextReward(); gap(18);
-        TextView note = label("Made with love. Every little step counts.\nCheck-ins open 7 pm–midnight, in your local time.", 12, muted, false); note.setGravity(Gravity.CENTER);
+        TextView note = label("Made with love for Floflo. Every little paw counts.\nCheck-ins open 7 pm–midnight, in your local time.", 12, muted, false); note.setGravity(Gravity.CENTER);
     }
     private void updateClock() {
         if (clockText == null) return;
@@ -151,18 +155,18 @@ public class MainActivity extends Activity {
     private void nextReward() {
         int progress = dates.size() % 7, index = dates.size() / 7;
         LinearLayout reward = card(green);
-        reward.addView(text("YOUR NEXT LITTLE TREAT", 11, muted, true));
+        reward.addView(text("FLOFLO’S NEXT LITTLE TREAT", 11, muted, true));
         reward.addView(text("🎁  " + prize(index), 20, ink, true));
         bar(reward, progress, 7);
         reward.addView(text((7 - progress) + (progress == 6 ? " more paw" : " more paws") + " to unwrap it", 13, muted, false));
     }
     private void journey() {
-        label("YOUR HAPPY LITTLE HISTORY", 12, muted, true); gap(6);
+        label("FLOFLO’S HAPPY LITTLE HISTORY", 12, muted, true); gap(6);
         label("One paw at a time.", 28, ink, true); gap(8);
-        label("Every paw is a day you showed up for you.", 15, muted, false); gap(22);
+        label("Look at your lovely paw trail, Floflo. ♡", 15, muted, false); gap(22);
         LinearLayout stats = card(pink);
         stats.addView(text(dates.size() + (dates.size() == 1 ? " paw" : " paws") + "  ·  " + (dates.size() / 7) + (dates.size() / 7 == 1 ? " treat" : " treats"), 25, rose, true));
-        stats.addView(text("Collected with care, one day at a time.", 14, muted, false)); gap(18); nextReward(); gap(24);
+        stats.addView(text("Each little paw counts, Floflo.", 14, muted, false)); gap(18); nextReward(); gap(24);
         label("The treat trail", 21, ink, true); gap(12);
         int unlocked = dates.size() / 7;
         for (int i = 0; i < unlocked + 3; i++) {
@@ -184,7 +188,7 @@ public class MainActivity extends Activity {
             gap(10);
         }
         gap(14); label("Your paws", 21, ink, true); gap(12);
-        if (dates.isEmpty()) label("Your paw trail starts with your first evening check-in. ♡", 15, muted, false);
+        if (dates.isEmpty()) label("Your first little paw is waiting, Floflo. See you this evening! ♡", 15, muted, false);
         else {
             ArrayList<String> sorted = new ArrayList<>(dates); sorted.sort(Collections.reverseOrder());
             for (String date : sorted) {
@@ -204,8 +208,8 @@ public class MainActivity extends Activity {
         dates = updated; render();
         root.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
         Confetti confetti = new Confetti(); root.addView(confetti, new FrameLayout.LayoutParams(-1, -1)); confetti.start();
-        if (dates.size() % 7 == 0) new AlertDialog.Builder(this).setTitle("A little treat, just for you! 🎁")
-            .setMessage("Seven more paws! You've unlocked:\n\n" + prize(dates.size() / 7 - 1)).setPositiveButton("Lovely!", null).show();
+        if (dates.size() % 7 == 0) new AlertDialog.Builder(this).setTitle("A little treat for Floflo! 🎁")
+            .setMessage("Well done, Floflo! Seven more paws! You've unlocked:\n\n" + prize(dates.size() / 7 - 1)).setPositiveButton("Lovely!", null).show();
     }
     private void editPrizes() {
         int first = dates.size() / 7;
