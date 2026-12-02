@@ -89,6 +89,15 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(dp(42), dp(42)); logoSize.setMarginEnd(dp(8));
         header.addView(logo, logoSize);
         TextView brand = text("paws", 27, rose, true); header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        if (dates.contains(LocalDate.now().toString())) {
+            ImageButton undo = new ImageButton(this);
+            undo.setImageResource(R.drawable.ic_red_paw);
+            undo.setPadding(dp(12), dp(12), dp(12), dp(12));
+            undo.setBackground(bg(pink, 24));
+            undo.setContentDescription("Today's pill is logged. Undo mistaken check-in");
+            undo.setOnClickListener(v -> confirmUndo());
+            header.addView(undo, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        }
         TextView settings = text("Prizes  ♡", 14, rose, true); settings.setPadding(dp(12), dp(12), dp(12), dp(12));
         settings.setContentDescription("Customize reward prizes"); settings.setOnClickListener(v -> editPrizes()); settings.setFocusable(true);
         header.addView(settings); content.addView(header); gap(24);
@@ -210,6 +219,31 @@ public class MainActivity extends Activity {
         Confetti confetti = new Confetti(); root.addView(confetti, new FrameLayout.LayoutParams(-1, -1)); confetti.start();
         if (dates.size() % 7 == 0) new AlertDialog.Builder(this).setTitle("A little treat for Floflo! 🎁")
             .setMessage("Well done, Floflo! Seven more paws! You've unlocked:\n\n" + prize(dates.size() / 7 - 1)).setPositiveButton("Lovely!", null).show();
+    }
+    private void confirmUndo() {
+        // Capture the date so a confirmation spanning midnight never removes a different day.
+        LocalDate loggedDate = LocalDate.now();
+        if (!dates.contains(loggedDate.toString())) { render(); return; }
+        new AlertDialog.Builder(this).setTitle("Undo this paw, Floflo?")
+            .setMessage("Tapped by mistake? Remove your pill check-in for "
+                + loggedDate.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault()))
+                + "? Your paw count and reward progress will be updated.")
+            .setNegativeButton("Keep it", null)
+            .setPositiveButton("Undo check-in", (dialog, which) -> undoCheckIn(loggedDate))
+            .show();
+    }
+    private void undoCheckIn(LocalDate loggedDate) {
+        Set<String> updated = new HashSet<>(dates);
+        if (!updated.remove(loggedDate.toString())) return;
+        SharedPreferences.Editor edit = prefs.edit().putStringSet("dates", updated);
+        // A reward that becomes locked again must not retain an accidental claim.
+        for (int i = updated.size() / 7; i < dates.size() / 7; i++) edit.remove("claimed_" + i);
+        if (!edit.commit()) {
+            Toast.makeText(this, "Couldn't undo your paw. Please try again.", Toast.LENGTH_LONG).show(); return;
+        }
+        dates = updated;
+        render();
+        Toast.makeText(this, "Check-in removed, Floflo. ♡", Toast.LENGTH_SHORT).show();
     }
     private void editPrizes() {
         int first = dates.size() / 7;

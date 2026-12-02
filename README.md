@@ -16,6 +16,7 @@ The installable debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
 
 - **Today:** the current Monday–Sunday week and its progress bar, plus a countdown to 7 pm in the phone's local time.
 - **7 pm–midnight:** “I've taken my pill” saves one check-in for that local calendar date, with confetti and a paw. Repeated check-ins are disabled.
+- **Mistaken check-in:** a red paw appears in the header when today's pill is logged. Tap it and confirm “Undo check-in” to remove that day's entry and recalculate progress. “Keep it” leaves everything saved. A reward that becomes locked again also loses its enjoyed marker.
 - **Rewards:** each seven recorded days unlocks a treat. Missed days don't remove progress. Only the next reward is revealed on the trail; later rewards appear as mystery chests.
 - **My paw trail:** lifetime paw count, unlocked treats, the upcoming reward, and dated check-in history. Unlocked treats can be marked as enjoyed.
 - **Prizes:** customize upcoming treats. Editing a mystery chest reveals its contents to the person editing it; this is a personal app, not a password-protected surprise vault.
