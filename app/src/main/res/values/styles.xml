@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Petal" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#B34D70</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#FFF9F5</item>
+        <item name="android:navigationBarColor">#FFF9F5</item>
+    </style>
+</resources>
